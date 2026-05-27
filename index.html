@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Les Diablerets, June 17–21. A trip with good people.">
+  <title>Les Diablerets — June 17–21</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏔️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400;1,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:    #F8F7F4;
+      --text:  #1A1918;
+      --muted: #7A736B;
+      --rule:  #DDD8CF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--rule);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.2s;
+    }
+    a:hover { text-decoration-color: var(--text); }
+
+    figcaption {
+      font-size: 0.73rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 0.55rem;
+    }
+
+    /* ── Fade-in ───────────────────────── */
+    .fade { opacity: 0; transition: opacity 0.9s ease; }
+    .fade.visible { opacity: 1; }
+
+    /* ── Containers ────────────────────── */
+    .wrap {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 6vw, 3rem);
+    }
+
+    /* ── Hero ──────────────────────────── */
+    .hero { margin: 0; line-height: 0; }
+    .hero img {
+      width: 100%;
+      aspect-ratio: 21 / 9;
+      object-fit: cover;
+      object-position: center 50%;
+    }
+    @media (max-width: 600px) {
+      .hero img { aspect-ratio: 4 / 3; }
+    }
+
+    /* ── Intro ─────────────────────────── */
+    .intro { padding: 3.5rem 0 3rem; }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(4.5rem, 14vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.5rem;
+    }
+
+    .dateline {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    #countdown {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 2.2rem;
+      min-height: 1.2em;
+    }
+
+    .intro-copy {
+      font-size: 1.04rem;
+      line-height: 1.85;
+      max-width: 520px;
+    }
+
+    /* ── Section chrome ────────────────── */
+    .section {
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+    }
+
+    /* ── Map ───────────────────────────── */
+    .map-wrap {
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+      line-height: 0;
+    }
+    .chalet-copy {
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: #3A3530;
+      max-width: 520px;
+    }
+
+    /* Photo pairs */
+    .photo-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+    .photo-pair figure { margin: 0; }
+    .photo-pair img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .photo-pair.portrait img {
+      aspect-ratio: 3 / 4;
+    }
+    @media (max-width: 440px) {
+      .photo-pair { grid-template-columns: 1fr; }
+    }
+
+    /* ── House ─────────────────────────── */
+    .house-body {
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: #3A3530;
+      max-width: 520px;
+    }
+    .house-body p + p { margin-top: 0.8rem; }
+    .house-note {
+      margin-top: 1.4rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+      border-left: 2px solid var(--rule);
+      padding-left: 1rem;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    /* ── Weather ───────────────────────── */
+    .weather-body {
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: #3A3530;
+      max-width: 520px;
+    }
+    .weather-body p + p { margin-top: 0.8rem; }
+    .weather-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1.8rem;
+      max-width: 520px;
+    }
+    .weather-card {
+      background: rgba(0,0,0,0.025);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1rem 1.1rem;
+    }
+    .weather-card .wc-label {
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .weather-card .wc-value {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .weather-card .wc-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+    @media (max-width: 440px) {
+      .weather-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Activities ────────────────────── */
+    .caveat {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 2.5rem;
+    }
+
+    .activity {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .activity:first-of-type { border-top: 1px solid var(--rule); }
+
+    .activity-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.55rem;
+    }
+
+    .activity h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .effort {
+      font-size: 0.74rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .activity p {
+      font-size: 0.93rem;
+      line-height: 1.75;
+      color: #3A3530;
+      max-width: 520px;
+    }
+    .activity p + p { margin-top: 0.6rem; }
+
+    .activity figure { margin-top: 1.4rem; }
+    .activity figure + figure { margin-top: 0.6rem; }
+    .activity figure img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .activity figure.tall img { aspect-ratio: 3 / 4; }
+
+    .activity .photo-pair { margin-top: 1.4rem; }
+
+    .activity-link {
+      display: inline-block;
+      margin-top: 0.7rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Running note */
+    .running-note {
+      padding: 1.6rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .running-note p {
+      font-size: 0.93rem;
+      line-height: 1.75;
+      color: #3A3530;
+      max-width: 520px;
+    }
+    .running-note strong {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* Wide photo break */
+    .photo-wide {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3rem clamp(1.5rem, 6vw, 3rem);
+    }
+    .photo-wide img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center 50%;
+    }
+
+    /* ── Food ──────────────────────────── */
+    .food-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .food-body p {
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: #3A3530;
+    }
+    .food-body p strong {
+      font-weight: 500;
+      color: var(--text);
+    }
+    .food-photo { line-height: 0; margin: 0.5rem 0; }
+    .food-photo img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+    .dietary-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+      border-left: 2px solid var(--rule);
+      padding-left: 1rem;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    /* ── What to bring ─────────────────── */
+    .bring-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      max-width: 520px;
+    }
+    .bring-list li {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #3A3530;
+      display: grid;
+      grid-template-columns: 1.8rem 1fr;
+      gap: 0.3rem;
+      align-items: start;
+    }
+    .bring-list li span:first-child {
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    .bring-note {
+      margin-top: 1.5rem;
+      padding-left: 2.1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    /* ── Useful links ──────────────────── */
+    .links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      max-width: 560px;
+    }
+    .links-list li {
+      font-size: 0.9rem;
+      display: grid;
+      grid-template-columns: 1.5rem 1fr;
+      gap: 0.3rem;
+      align-items: baseline;
+      color: #3A3530;
+    }
+    .links-list li span:first-child { font-size: 0.95rem; }
+    .links-list a { color: var(--text); }
+    .links-list .link-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-left: 0.3rem;
+    }
+
+    /* ── Footer ────────────────────────── */
+    footer {
+      padding: 4rem 0 3.5rem;
+      border-top: 1px solid var(--rule);
+    }
+    .footer-sign {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 0.5rem;
+    }
+    .footer-detail {
+      font-size: 0.73rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── House list ───────────────────────*/
+    .house-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-width: 520px;
+      margin-top: 0.5rem;
+    }
+    .house-list li {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #3A3530;
+      display: grid;
+      grid-template-columns: 1.8rem 1fr;
+      gap: 0.3rem;
+      align-items: start;
+    }
+    .house-list li span:first-child { font-size: 1.05rem; line-height: 1.5; }
+
+    /* ── Sign-off ──────────────────────── */
+    .signoff-photo { margin-bottom: 1.8rem; }
+    .signoff-photo img {
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+    .signoff-text {
+      font-size: 1.02rem;
+      line-height: 1.85;
+      max-width: 520px;
+      color: #3A3530;
+    }
+
+    /* ── Gallery ──────────────────────────*/
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+    .gallery-grid figure { margin: 0; }
+    .gallery-grid figure img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .gallery-grid figure.tall img { aspect-ratio: 3 / 4; }
+    @media (max-width: 440px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Print ─────────────────────────── */
+    @media print {
+      #countdown   { display: none; }
+      .fade        { opacity: 1; }
+      body         { background: white; color: black; }
+      .hero img    { aspect-ratio: 16/9; }
+      .section     { padding: 1.5rem 0; }
+      .activity    { break-inside: avoid; }
+      .photo-wide  { padding: 1.5rem 0; }
+      .photo-pair  { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Hero -->
+  <figure class="hero">
+    <img
+      src="img/view-from-town.jpeg"
+      alt="View of the mountains from the village"
+      fetchpriority="high">
+  </figure>
+
+  <!-- Intro -->
+  <div class="wrap">
+    <div class="intro fade">
+      <h1>Les<br>Diablerets</h1>
+      <p class="dateline">17–21 June &middot; Vaud, Switzerland</p>
+      <p id="countdown"></p>
+      <p class="intro-copy">
+        Welcome to Les Diablerets Summer Camp &mdash; your counsellors are delighted to have you.
+      </p>
+      <p class="intro-copy" style="margin-top:1rem;">
+        Five days in the Vaud Alps. 1,200m up, glacier above, ice cream below. Activities for
+        the keen, slow mornings for everyone else. There will be cheese. There will
+        <em>definitely</em> be cheese.
+      </p>
+      <p class="intro-copy" style="margin-top:1rem;">
+        This page has everything you need. The rest we&rsquo;ll figure out when we&rsquo;re there.
+      </p>
+    </div>
+  </div>
+
+  <!-- Where we're staying -->
+  <div class="wrap">
+    <section class="section fade">
+      <p class="label">🗺️ Where we're staying</p>
+      <div class="map-wrap">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=7.1499,46.3419,7.1799,46.3519&layer=cyclemap&marker=46.3469,7.1649"
+          style="border:none; display:block;"
+          width="100%" height="300"
+          title="Chalet location, Les Diablerets"
+          loading="lazy">
+        </iframe>
+      </div>
+      <p class="chalet-copy">
+        46&deg;20&prime;49&Prime;N, 7&deg;09&prime;54&Prime;E. The Cascade du Torrent is a short walk from the door.
+        Vers-l&rsquo;&Eacute;glise is downhill. Lac Retaud is uphill. The tourist office is
+        on Chemin du Coll&egrave;ge if you need maps or advice &mdash; they&rsquo;re good.
+      </p>
+      <div class="photo-pair">
+        <figure>
+          <img
+            src="img/chalet-lecuriel-exterior.jpeg"
+            alt="Chalet L'Ecuriel exterior"
+            loading="lazy">
+          <figcaption>Chalet L&rsquo;Ecuriel &mdash; the sign out front</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="img/sunset-over-alps.jpeg"
+            alt="Sun setting over the Alps"
+            loading="lazy">
+          <figcaption>Sun setting over the Alps</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <!-- The House -->
+  <div class="wrap">
+    <section class="section fade">
+      <p class="label">🏠 The setup</p>
+      <ul class="house-list">
+        <li><span>🛏️</span><span>3 &times; double bedroom</span></li>
+        <li><span>🛌</span><span>1 &times; single bedroom</span></li>
+        <li><span>🛌</span><span>2 &times; singles sharing</span></li>
+        <li><span>🚿</span><span>2 &times; bathrooms</span></li>
+        <li><span>🍳</span><span>Kitchen</span></li>
+        <li><span>🍽️</span><span>Dining room</span></li>
+        <li><span>🛋️</span><span>Living room</span></li>
+        <li><span>🎲</span><span>Board games</span></li>
+      </ul>
+      <p class="house-note" style="margin-top:1.2rem;">Molly, please bring pick up sticks.</p>
+      <p class="house-note">📵 No wifi at the chalet. Probably for the best.</p>
+      <div class="photo-pair portrait">
+        <figure>
+          <img
+            src="img/chalet-portrait.jpeg"
+            alt="Chalet L'Ecuriel"
+            loading="lazy">
+          <figcaption>Chalet</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="img/cornhole.jpeg"
+            alt="Cornhole in the garden"
+            loading="lazy">
+          <figcaption>Cornhole</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <!-- Weather -->
+  <div class="wrap">
+    <section class="section fade">
+      <p class="label">🌤️ Weather</p>
+      <div class="weather-body">
+        <p>
+          June in the Swiss Alps is proper summer &mdash; warm and sunny in the mornings,
+          with afternoon thunderstorms possible (the mountains make their own weather).
+          The village sits at 1,200m. Up at the glacier it&rsquo;s noticeably colder.
+        </p>
+        <p>
+          Typically clear blue mornings, clouds building around lunchtime, occasional
+          downpours by 3&ndash;4pm that pass quickly. Bring a waterproof. UV is high at altitude
+          even on hazy days.
+        </p>
+      </div>
+      <div class="weather-grid">
+        <div class="weather-card">
+          <p class="wc-label">Village (1,200m)</p>
+          <p class="wc-value">15&ndash;22&deg;C</p>
+          <p class="wc-note">Daytime highs</p>
+        </div>
+        <div class="weather-card">
+          <p class="wc-label">Mornings &amp; evenings</p>
+          <p class="wc-value">8&ndash;12&deg;C</p>
+          <p class="wc-note">Fleece territory</p>
+        </div>
+        <div class="weather-card">
+          <p class="wc-label">Glacier 3000</p>
+          <p class="wc-value">0&ndash;10&deg;C</p>
+          <p class="wc-note">Cold year-round up here</p>
+        </div>
+        <div class="weather-card">
+          <p class="wc-label">Afternoons</p>
+          <p class="wc-value">⛈ possible</p>
+          <p class="wc-note">Common in June, pass fast</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Activities — In Les Diablerets -->
+  <div class="wrap">
+    <section class="section">
+      <p class="label">🥾 In Les Diablerets</p>
+      <p class="caveat">In no particular order. No pressure on any of it.</p>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🏊 Swimming Pool</h3>
+          <span class="effort">In the village &middot; Free entry</span>
+        </div>
+        <p>
+          The village has an outdoor pool and as guests staying in Les Diablerets we get
+          free access. Good for hot afternoons when you don&rsquo;t want to go anywhere.
+          Beth has already scoped it out.
+        </p>
+        <div class="photo-pair portrait">
+          <figure>
+            <img src="img/swimming-pool.jpeg" alt="The village swimming pool" loading="lazy">
+            <figcaption>Swimming Pool</figcaption>
+          </figure>
+          <figure>
+            <img src="img/beth-at-swimming-pool.jpeg" alt="Beth at the swimming pool" loading="lazy">
+            <figcaption>Beth at the pool</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🎾 Tennis Courts</h3>
+          <span class="effort">In the village &middot; Reduced entry</span>
+        </div>
+        <p>
+          Courts in the village with reduced entry for chalet residents. Rackets available to borrow.
+          First to suggest a match buys the drinks.
+        </p>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>💧 Cascade du Torrent</h3>
+          <span class="effort">~2.7km &middot; 1 hr return</span>
+        </div>
+        <p>
+          A walk along the Ayerne torrent out of the village ending at a waterfall.
+          It&rsquo;s one of the seven &ldquo;wonders&rdquo; of Les Diablerets, which is a slightly grand
+          way of saying it&rsquo;s a nice waterfall. In June the snowmelt has it going well.
+          There&rsquo;s a pool at the base if you want to stand in freezing cold water, which
+          some of us will absolutely do.
+        </p>
+        <a class="activity-link" href="https://www.alpesvaudoises.ch/en/tour/ET-TOUR-1363" target="_blank" rel="noopener">Route info ↗</a>
+        <figure class="tall">
+          <img
+            src="img/waterfall.jpeg"
+            alt="Cascade du Torrent waterfall"
+            loading="lazy">
+          <figcaption>Cascade du Torrent</figcaption>
+        </figure>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🏔️ Refuge de Pierredar</h3>
+          <span class="effort">13km &middot; 1,164m up &middot; ~6.5 hrs</span>
+        </div>
+        <p>
+          This is the big one. 13km return, over 1,100m of climbing, finishing at the
+          SAC mountain refuge at 2,293m. There&rsquo;s also a via ferrata from the top into
+          the glacier area for anyone who fancies that kind of thing.
+        </p>
+        <p>
+          Not a casual walk. But if your legs are in it, the views of the Pierredar
+          glacier are the payoff.
+        </p>
+        <a class="activity-link" href="https://pierredar.ch/" target="_blank" rel="noopener">Refuge de Pierredar ↗</a>
+        &nbsp;&middot;&nbsp;
+        <a class="activity-link" href="https://www.alltrails.com/trail/switzerland/vaud/les-diablerets-refuge-de-pierredar" target="_blank" rel="noopener">AllTrails ↗</a>
+        <figure>
+          <img
+            src="img/hiking-flowers-wildflowers.jpeg"
+            alt="Wildflowers on the hiking trail"
+            loading="lazy">
+          <figcaption>Hiking flowers &amp; wildflowers</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="img/mushroom-vegetation.jpeg"
+            alt="Mushrooms and vegetation on the trail"
+            loading="lazy">
+          <figcaption>Mushroom &amp; vegetation on the trail</figcaption>
+        </figure>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🏞️ Lac Retaud</h3>
+          <span class="effort">Bus from Col du Pillon &middot; Half day</span>
+        </div>
+        <p>
+          A high alpine lake at 1,685m fed by the glacier above. You can walk up or take
+          the bus from Col du Pillon &mdash; in June it runs daily. There&rsquo;s a restaurant at
+          the top. The water is very still and very cold and very blue.
+        </p>
+        <figure>
+          <img
+            src="img/retaud.jpeg"
+            alt="Lac Retaud"
+            loading="lazy">
+          <figcaption>Lac Retaud, 1,685m</figcaption>
+        </figure>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🪂 Paraponting</h3>
+          <span class="effort">Glacier 3000 &middot; Book ahead</span>
+        </div>
+        <p>
+          Tandem paraglide off the Glacier 3000 plateau and land in the village below.
+          About 15&ndash;20 minutes in the air, Alps in every direction, no experience needed
+          &mdash; you go with a guide. Properly good.
+        </p>
+        <a class="activity-link" href="https://www.glacier3000.ch/en" target="_blank" rel="noopener">Glacier 3000 ↗</a>
+        <video
+          src="img/paraponting.mp4"
+          autoplay muted loop playsinline
+          style="display:block; width:100%; margin-top:1.4rem; border-radius:2px;">
+        </video>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🚵 Mountain Biking</h3>
+          <span class="effort">Various routes &middot; Bikes to hire</span>
+        </div>
+        <p>
+          Marked trails from the village, bikes available to hire locally. Anything from
+          easy valley tracks to longer descents off the glacier. Good way to cover ground
+          if you don&rsquo;t want to walk everything.
+        </p>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🧗 Staple Climbing</h3>
+          <span class="effort">Various grades</span>
+        </div>
+        <p>
+          Sport climbing routes on the limestone faces above the village. Good range for
+          different levels.
+        </p>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🏋️ Local Climbing Wall</h3>
+          <span class="effort">In the village</span>
+        </div>
+        <p>
+          Indoor climbing wall for bad weather days or anyone wanting a warm-up session.
+        </p>
+        <figure>
+          <img
+            src="img/ryan-climbing.jpeg"
+            alt="Ryan climbing"
+            loading="lazy">
+          <figcaption>Ryan Climbing</figcaption>
+        </figure>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>⛳ Minigolf at H&ocirc;tel Le Source</h3>
+          <span class="effort">In the village</span>
+        </div>
+        <p>
+          There is a minigolf course. We will play it. The Alps will be behind you.
+          It will get competitive. That&rsquo;s all that needs to be said.
+        </p>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🚶 Walk to Vers-l&rsquo;&Eacute;glise</h3>
+          <span class="effort">~30 min downhill</span>
+        </div>
+        <p>
+          Half an hour downhill through the valley to Vers-l&rsquo;&Eacute;glise.
+          It&rsquo;s a nice walk and it ends in a drink. That&rsquo;s the whole pitch.
+        </p>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🍦 Laiterie du Petit Diable</h3>
+          <span class="effort">Village stroll</span>
+        </div>
+        <p>
+          Ice cream in the village. That&rsquo;s the whole plan. High altitude makes it taste better, probably.
+        </p>
+        <figure class="tall">
+          <img src="img/beth-ice-cream.jpeg" alt="Beth with ice cream" loading="lazy">
+          <figcaption>Beth Ice Cream</figcaption>
+        </figure>
+      </div>
+
+      <div class="running-note fade">
+        <p>
+          <strong>🏃 For anyone who runs</strong> &mdash; AllTrails has mapped out a lot of routes
+          directly from the village. A loop up to Lac Retaud is around 9km with ~500m of climbing,
+          which makes for a solid morning. There are gentler 5&ndash;10k options too if you want
+          something flatter to start the day.
+          <a href="https://www.alltrails.com/switzerland/vaud/les-diablerets/trail-running" target="_blank" rel="noopener">AllTrails trail running ↗</a>
+        </p>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- Day Trips -->
+  <div class="wrap">
+    <section class="section">
+      <p class="label">🚗 Day trips</p>
+      <p class="caveat">All within an hour. Easy drives.</p>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🧖 Les Bains de Lavey</h3>
+          <span class="effort">30 min drive &middot; Book ahead</span>
+        </div>
+        <p>
+          Thermal baths about 30 minutes down the valley. The water comes up from
+          600m underground at 65&deg;C and gets cooled to a more reasonable 33&ndash;36&deg;C
+          across indoor and outdoor pools. There&rsquo;s also a hammam and Nordic saunas.
+          They do get full &mdash; worth booking online before we go.
+        </p>
+        <a class="activity-link" href="https://www.bains-lavey.ch/en/" target="_blank" rel="noopener">More info ↗</a>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🌊 Lake Geneva &mdash; Villeneuve</h3>
+          <span class="effort">30 min drive</span>
+        </div>
+        <p>
+          Europe&rsquo;s largest alpine lake is half an hour down the valley. You can swim in
+          it, eat fish beside it, or just sit and look at it. A completely different
+          Switzerland from the mountains above.
+        </p>
+        <figure>
+          <img
+            src="img/andrew-at-lake-geneva.jpeg"
+            alt="Andrew at Lake Geneva"
+            loading="lazy">
+          <figcaption>Andrew at Lake Geneva</figcaption>
+        </figure>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🧀 Gruy&egrave;res</h3>
+          <span class="effort">~1 hr drive</span>
+        </div>
+        <p>
+          Medieval castle, fondue, and the most famous cheese in Switzerland &mdash; made in
+          the town below the castle. Also home to the HR Giger Museum (the Alien guy),
+          which is a genuinely surreal thing to find in the middle of rolling Swiss hills.
+        </p>
+        <a class="activity-link" href="https://www.myswitzerland.com/en-gb/experiences/gruyeres/" target="_blank" rel="noopener">Switzerland Tourism &mdash; Gruy&egrave;res ↗</a>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>💆 Villars Spa</h3>
+          <span class="effort">30 min drive</span>
+        </div>
+        <p>
+          The Palace Hotel in Villars-sur-Ollon has a spa &mdash; indoor pool, treatments,
+          the works. A half day there if you want something a bit more polished than mountain mud.
+        </p>
+        <a class="activity-link" href="https://www.palace.ch/en/" target="_blank" rel="noopener">Palace Villars ↗</a>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🏔️ Leysin</h3>
+          <span class="effort">30 min drive</span>
+        </div>
+        <p>
+          A short drive over the hills with wide views out over the Rh&ocirc;ne valley and
+          towards the Bernese Alps. Good for lunch with a panorama, or just a change of scenery.
+        </p>
+        <a class="activity-link" href="https://www.leysin.ch/en/" target="_blank" rel="noopener">Leysin.ch ↗</a>
+      </div>
+
+      <div class="activity fade">
+        <div class="activity-header">
+          <h3>🎵 Montreux</h3>
+          <span class="effort">45 min drive</span>
+        </div>
+        <p>
+          The Jazz Festival is in July, but Montreux in June is still Montreux &mdash; the
+          lakeside promenade, Ch&acirc;teau de Chillon, decent restaurants. Worth an evening
+          down there.
+        </p>
+        <a class="activity-link" href="https://www.montreux.ch/en/" target="_blank" rel="noopener">Montreux ↗</a>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- Wide photo break -->
+  <figure class="photo-wide fade">
+    <img
+      src="img/chalet.jpeg"
+      alt="Chalet L'Ecuriel"
+      loading="lazy">
+    <figcaption>Chalet L&rsquo;Ecuriel</figcaption>
+  </figure>
+
+  <!-- Food -->
+  <div class="wrap">
+    <section class="section fade">
+      <p class="label">🍽️ Around the table</p>
+      <div class="food-body">
+        <p>
+          Most meals happen in the chalet. We&rsquo;ll pool a food fund, do a proper
+          supermarket run on arrival, and cook together.
+        </p>
+        <p>
+          <strong>Mornings:</strong> fruit, yoghurt, granola, bread. Easy.
+        </p>
+        <p>
+          <strong>Midday:</strong> salads, vegetables, sandwiches.
+        </p>
+        <p>
+          <strong>Evenings</strong> are the main thing. R&ouml;sti. Raclette &mdash; cheese
+          over potatoes with cornichons and charcuterie. Fondue at least once.
+          We&rsquo;re in Switzerland, we&rsquo;d be mad not to.
+        </p>
+        <div class="food-photo">
+          <img
+            src="img/raclette-dinner.jpeg"
+            alt="Raclette dinner spread"
+            loading="lazy">
+          <figcaption>Raclette dinner &mdash; a preview</figcaption>
+        </div>
+        <p class="dietary-note">
+          A few of us are lactose intolerant &mdash; dairy alternatives will be on hand
+          for everything. Nobody misses out.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- What to bring -->
+  <div class="wrap">
+    <section class="section fade">
+      <p class="label">🎒 What to bring</p>
+      <ul class="bring-list">
+        <li><span>👟</span><span><strong>Comfortable walking shoes</strong> &mdash; you&rsquo;ll want them even just around the village</span></li>
+        <li><span>🏃</span><span><strong>Runners</strong> &mdash; if you&rsquo;re planning to cover any distance in the mornings</span></li>
+        <li><span>🩱</span><span><strong>Swimming togs</strong> &mdash; pool, Bains de Lavey, Lake Geneva, maybe a waterfall</span></li>
+        <li><span>🏊</span><span><strong>Your own towel</strong> &mdash; everyone brings one, no exceptions, don&rsquo;t be that person</span></li>
+        <li><span>☀️</span><span><strong>Sunscreen</strong> &mdash; you&rsquo;re at 1,200m and above, the sun is not messing around</span></li>
+        <li><span>🧥</span><span><strong>A warm layer</strong> &mdash; evenings in the mountains get cold even in June</span></li>
+        <li><span>🌧️</span><span><strong>Waterproof jacket</strong> &mdash; afternoon thunderstorms happen, they pass fast, but you&rsquo;ll want one</span></li>
+      </ul>
+      <p class="bring-note">
+        📱 Irish SIM plans can have restrictions in Switzerland &mdash; data roaming is not guaranteed outside the EU. Check with your provider before you travel.
+      </p>
+    </section>
+  </div>
+
+  <!-- Useful links -->
+  <div class="wrap">
+    <section class="section fade">
+      <p class="label">🔗 Useful links</p>
+      <ul class="links-list">
+        <li>
+          <span>🏔️</span>
+          <span>
+            <a href="https://www.alpesvaudoises.ch/en/Z76/les-diablerets/diablerets" target="_blank" rel="noopener">Alpes Vaudoises &mdash; Les Diablerets</a>
+            <span class="link-desc">Main tourist board, maps, activity listings</span>
+          </span>
+        </li>
+        <li>
+          <span>🗺️</span>
+          <span>
+            <a href="https://www.alltrails.com/switzerland/vaud/les-diablerets" target="_blank" rel="noopener">AllTrails &mdash; Les Diablerets</a>
+            <span class="link-desc">74 mapped hiking and running routes in the area</span>
+          </span>
+        </li>
+        <li>
+          <span>🏠</span>
+          <span>
+            <a href="https://pierredar.ch/" target="_blank" rel="noopener">Refuge de Pierredar</a>
+            <span class="link-desc">Opening dates, conditions, food, day hike info</span>
+          </span>
+        </li>
+        <li>
+          <span>🧖</span>
+          <span>
+            <a href="https://www.bains-lavey.ch/en/" target="_blank" rel="noopener">Les Bains de Lavey</a>
+            <span class="link-desc">Thermal baths &mdash; book ahead, especially weekends</span>
+          </span>
+        </li>
+        <li>
+          <span>🌊</span>
+          <span>
+            <a href="https://www.alpesvaudoises.ch/en/tour/ET-TOUR-1363" target="_blank" rel="noopener">Cascade du Torrent route</a>
+            <span class="link-desc">Official route info from the tourist board</span>
+          </span>
+        </li>
+        <li>
+          <span>🪂</span>
+          <span>
+            <a href="https://www.glacier3000.ch/en" target="_blank" rel="noopener">Glacier 3000</a>
+            <span class="link-desc">Paraponting, ice walks, summit restaurant</span>
+          </span>
+        </li>
+        <li>
+          <span>🧀</span>
+          <span>
+            <a href="https://www.myswitzerland.com/en-gb/experiences/gruyeres/" target="_blank" rel="noopener">Gruy&egrave;res</a>
+            <span class="link-desc">Castle, cheese, HR Giger Museum</span>
+          </span>
+        </li>
+        <li>
+          <span>🎵</span>
+          <span>
+            <a href="https://www.montreux.ch/en/" target="_blank" rel="noopener">Montreux</a>
+            <span class="link-desc">Lakeside, Ch&acirc;teau de Chillon, restaurants</span>
+          </span>
+        </li>
+        <li>
+          <span>🇨🇭</span>
+          <span>
+            <a href="https://www.myswitzerland.com/en-us/destinations/les-diablerets/" target="_blank" rel="noopener">Switzerland Tourism &mdash; Les Diablerets</a>
+            <span class="link-desc">General overview, transport, planning</span>
+          </span>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- Sign-off -->
+  <div class="wrap">
+    <section class="section fade">
+      <figure class="signoff-photo">
+        <img
+          src="img/ice-cream-village.jpeg"
+          alt="Beth and I with ice cream from Laiterie du Petit Diable"
+          loading="lazy">
+        <figcaption>Your camp counsellors, fuelling up</figcaption>
+      </figure>
+      <p class="signoff-text">
+        We&rsquo;re looking forward to having you up there. Any questions, last-minute panics,
+        or things you need to know &mdash; reach out to your camp counsellors.
+        That&rsquo;s what we&rsquo;re here for.
+      </p>
+    </section>
+  </div>
+
+  <!-- Gallery -->
+  <div class="wrap">
+    <section class="section fade">
+      <p class="label">📷 A few more</p>
+      <div class="gallery-grid">
+        <figure class="tall">
+          <img src="img/fungi.jpeg" alt="Fungi on the trail" loading="lazy">
+          <figcaption>Fungi</figcaption>
+        </figure>
+        <figure class="tall">
+          <img src="img/cow.jpeg" alt="A cow in the Alps" loading="lazy">
+          <figcaption>Cow</figcaption>
+        </figure>
+        <figure>
+          <img src="img/cows.jpeg" alt="Cows on an alpine track" loading="lazy">
+          <figcaption>Cows</figcaption>
+        </figure>
+        <figure>
+          <img src="img/swimming-pool-2.jpeg" alt="The village swimming pool" loading="lazy">
+          <figcaption>Swimming Pool 2</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <div class="wrap">
+    <footer class="fade">
+      <p class="footer-sign">See you up there 🏔️</p>
+      <p class="footer-detail">Les Diablerets &middot; June 17&ndash;21 &middot; Ormont-Dessous, Vaud</p>
+    </footer>
+  </div>
+
+
+  <script>
+    /* Countdown */
+    (function () {
+      var el = document.getElementById('countdown');
+      var target = new Date('2025-06-17T10:00:00');
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function tick() {
+        var diff = target - Date.now();
+        if (diff <= 0) {
+          el.style.display = 'none';
+          return;
+        }
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        el.textContent = d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's until the mountains';
+        setTimeout(tick, 1000);
+      }
+      tick();
+    })();
+
+    /* Fade-in on scroll */
+    (function () {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.fade').forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+
+</body>
+</html>
